@@ -1,0 +1,19 @@
+{
+    "kramkit_safety_dispatch": {
+        "column": {
+            "command_id": true,
+            "active_key": true,
+            "scope_hash": true,
+            "identity_hash": true,
+            "plan_hash": true,
+            "status": true,
+            "expires_at": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_SAFETY_DISPATCH_ACTIVE_KEY": true
+        }
+    }
+}

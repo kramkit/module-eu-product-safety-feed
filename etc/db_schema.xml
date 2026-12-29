@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_safety_dispatch" resource="default" engine="innodb" comment="Seller Safety Update Commands">
+        <column xsi:type="varchar" name="command_id" length="36" nullable="false" comment="Marketplace Command UUID"/>
+        <column xsi:type="varchar" name="active_key" length="64" nullable="true" comment="Pending Seller Offer Key"/>
+        <column xsi:type="varchar" name="scope_hash" length="64" nullable="false" comment="Approved Mapping and Scope"/>
+        <column xsi:type="varchar" name="identity_hash" length="64" nullable="false" comment="Remote Identity and Contact Pins"/>
+        <column xsi:type="varchar" name="plan_hash" length="64" nullable="false" comment="Reviewed State and Changes"/>
+        <column xsi:type="varchar" name="status" length="24" nullable="false" comment="Handoff State"/>
+        <column xsi:type="int" name="expires_at" unsigned="true" nullable="false" comment="Plan Expiry Epoch"/>
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" nullable="false" on_update="false" comment="Created Time"/>
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" nullable="false" on_update="true" comment="Updated Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="command_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_SAFETY_DISPATCH_ACTIVE_KEY"><column name="active_key"/></constraint>
+    </table>
+</schema>
