@@ -1,6 +1,8 @@
 # KramKit EU Product Safety Feed Adapter
 
-**1.3.0**
+**Release candidate 1.3.0-rc.1.** Evaluate on an isolated Magento store and verify a supported platform dependency lock with security checks enabled.
+
+**1.3.0-rc.1**
 
 Check existing marketplace offers against a reviewed Magento safety publication. Choose [Allegro](docs/Allegro.md) for a direct comparison and an optional safety-only correction or [eBay Inventory](docs/Ebay.md) for direct verification and a suggested regulatory fragment. The offline Allegro tools remain available without seller credentials.
 
