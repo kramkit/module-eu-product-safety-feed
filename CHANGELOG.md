@@ -1,7 +1,8 @@
 # Change history
 
-## 1.3.0 · 2026-12-29
+## 1.3.0-rc.1 · 2026-12-30
 
+- Public release candidate for evaluation in an isolated Magento store. Review the platform dependency advisories with security checks enabled before installation.
 - Added direct seller checks for existing Allegro and eBay Inventory offers, with field-level diagnostics and an optional display of suggested corrections.
 - Added scoped Allegro safety updates with a 15-minute plan, a committed single-use command reservation and independent verification after asynchronous processing.
 - Added a dispatch journal and bounded catalog reads for offline Allegro comparisons. Existing offline commands retain their input and result formats.
