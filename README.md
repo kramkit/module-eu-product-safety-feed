@@ -1,16 +1,20 @@
 # KramKit EU Product Safety Feed Adapter
 
-**Release candidate 1.3.0-rc.1.** Evaluate on an isolated Magento store and verify a supported platform dependency lock with security checks enabled.
-
-**1.3.0-rc.1**
+**1.3.0**
 
 Check existing marketplace offers against a reviewed Magento safety publication. Choose [Allegro](docs/Allegro.md) for a direct comparison and an optional safety-only correction or [eBay Inventory](docs/Ebay.md) for direct verification and a suggested regulatory fragment. The offline Allegro tools remain available without seller credentials.
 
 ## Install and upgrade
 
-Install Magento and create its default website before enabling Product Feed. The 1.3.0 adapter requires EU Product Safety ^1.3 and Product Feed ^2.6. The local integration used EU Product Safety 1.3.0 and Product Feed 2.6.0 on Magento Open Source 2.4.9. Back up code, configuration and database together before upgrading. Replace the module files and run setup to create the dispatch journal. Keep the journal when moving an installation and settle outstanding seller commands before any database rollback. Restoring a database cannot undo an accepted marketplace change.
+Install Magento and create its default website before enabling Product Feed. Version 1.3.0 requires a stable release of EU Product Safety ^1.3 and Product Feed ^2.6. Install the parent and Product Feed before enabling the adapter. Use the installation guide for the audited dependency lock and security updates supported by your Magento installation. Back up code, configuration and database together before upgrading. Replace the module files and run setup to create the dispatch journal. Keep the journal when moving an installation and settle outstanding seller commands before any database rollback. Restoring a database cannot undo an accepted marketplace change.
 
-In a local test installation, extract the adapter under `app/code/KramKit/EuProductSafetyFeed`. Run from the Magento root.
+From the Magento root, install the exact tagged package through Composer after the parent is available. For an archive installation, extract the adapter under `app/code/KramKit/EuProductSafetyFeed`. Use one installation method.
+
+```sh
+composer require kramkit/module-eu-product-safety-feed:1.3.0
+```
+
+Run the Magento installation checks from the Magento root.
 
 ```sh
 php bin/magento module:enable KramKit_EuProductSafetyFeed
@@ -20,7 +24,15 @@ php bin/magento kramkit:safety:feed --help
 php bin/magento kramkit:safety:direct --help
 ```
 
+## Qualified offline workflow
+
+The offline Allegro workflow was verified on an isolated Magento Open Source 2.4.8-p5 installation with Adobe security updates, `magento/magento-jwt-framework` 2.0.3, PHP 8.4.29, MariaDB 11.8.10 and OpenSearch 3.10.1 over verified TLS. The exact runtime was exercised before promotion with EU Product Safety 1.3 and Product Feed 2.6.0.
+
+A synthetic product in the `pl_PL` store view used the saved, reviewed publication at profile 1, revision 3. Preview emitted the exact synthetic producer ID and approved warning. The matching saved offer returned exit 0 with no differences. The changed saved warning returned exit 1 and identified only `safety_information`. The fixture used synthetic saved responses without credentials or marketplace traffic.
+
 ## Direct seller checks
+
+Direct Allegro and eBay account operations require independent validation with the intended authorized account and environment. The offline qualification covers saved-response comparison and does not establish acceptance for remote seller changes.
 
 Set up a named connection and an approved mapping for one offer following the [Allegro guide](docs/Allegro.md) or [eBay guide](docs/Ebay.md). Use a seller user token issued for the selected environment. The adapter reads the current token from the configured environment variable at execution time. Manage OAuth consent and refresh in your credential service. Store mapping files outside public and media directories. Never put access tokens in files or CLI flags.
 

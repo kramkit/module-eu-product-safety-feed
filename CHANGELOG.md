@@ -1,5 +1,10 @@
 # Change history
 
+## 1.3.0 · 2026-12-30
+
+- Promoted the reviewed 1.3.0 runtime with EU Product Safety ^1.3 and Product Feed ^2.6. No runtime code or Composer dependency constraints changed in the promotion.
+- Verified the published `pl_PL` synthetic profile and the offline Allegro preview, matching saved offer, and changed-warning response on a patched Magento Open Source 2.4.8-p5 fixture. Marketplace account reads and writes require separate qualification.
+
 ## 1.3.0-rc.1 · 2026-12-30
 
 - Public release candidate for evaluation in an isolated Magento store. Review the platform dependency advisories with security checks enabled before installation.
