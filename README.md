@@ -1,5 +1,7 @@
 # KramKit EU Product Safety Feed Adapter
 
+> [Guide](https://kramkit.com/extensions/eu-product-safety/#KramKit_EuProductSafetyFeed) · [Installation](https://github.com/kramkit/module-eu-product-safety-feed/blob/v1.3.0/README.md#install-and-upgrade) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
+
 **1.3.0**
 
 Check existing marketplace offers against a reviewed Magento safety publication. Choose [Allegro](docs/Allegro.md) for a direct comparison and an optional safety-only correction or [eBay Inventory](docs/Ebay.md) for direct verification and a suggested regulatory fragment. The offline Allegro tools remain available without seller credentials.
